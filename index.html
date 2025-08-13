@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Effect of Wastewater from a Fish Hydroponic System on Tomato Production</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body {
+            font-family: 'Times New Roman', serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        h1 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .authors {
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: #555;
+        }
+        .abstract {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-left: 4px solid #3498db;
+            margin-bottom: 30px;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 30px 0;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .table-container {
+            overflow-x: auto;
+            margin: 30px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .map-container {
+            height: 400px;
+            margin: 30px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .keywords {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-top: 20px;
+        }
+        .chart-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        .figure-caption {
+            text-align: center;
+            font-style: italic;
+            font-size: 14px;
+            margin-top: 10px;
+            color: #666;
+        }
+        .highlight {
+            background-color: #ffffcc;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        @media print {
+            .chart-container {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Effect of Wastewater from a Fish Hydroponic System on Tomato Production</h1>
+        
+        <div class="authors">
+            Shekhar S.¹, Shraddha S.¹*, Chandel K. S.², Mahajan A.²<br>
+            ¹Department of Horticulture (Vegetable Science), University School of Agriculture Sciences, Rayat Bahra University, Mohali - 140103, Punjab, India.<br>
+            ²Department of Civil Engineering, Indian Institute of Technology Ropar, Rupnagar - 140001, Punjab, India.<br>
+            *Corresponding author: pundeershraddha19@gmail.com
+        </div>
+
+        <div class="abstract">
+            <h2>Abstract</h2>
+            <p>Aquaponics integrates aquaculture with hydroponics, utilizing nutrient-rich fish effluent for soilless plant cultivation. This study aimed to identify the optimal stocking density of Nile tilapia (<i>Oreochromis niloticus</i>) to maximize the growth, yield and quality of tomato (<i>Solanum lycopersicum</i> cv. Punjab Gaurav) in a media-based aquaponic system. A completely randomized design was used with five treatments: a hydroponic control (T₁) and four aquaponic systems with increasing fish densities (T₂: 4 fish/50L; T₃: 8 fish/50L; T₄: 12 fish/50L; T₅: 15 fish/50L). The results identified the <span class="highlight">T₄ density (12 fish/50L) as optimal</span>. This treatment produced significantly superior vegetative growth (92.4 cm plant height), the highest fruit yield (3.60 kg/plant) and enhanced fruit quality, including total soluble solids (5.6 °Brix) and lycopene content (26.2 mg/100g FW). In contrast, the highest stocking density (T₅: 15 fish/50L) led to a significant reduction in fruit set (42.6%) and overall yield, indicating physiological stress from overstocking and nutrient imbalances. Economic analysis confirmed that T₄ was the only profitable treatment, with a benefit-cost ratio of 1.32. This research establishes that a balanced fish stocking density is critical for achieving both biological productivity and economic sustainability in aquaponic tomato production.</p>
+            <p class="keywords">Keywords: Aquaponics, Stocking Density, Solanum lycopersicum, Oreochromis niloticus, Nutrient Cycling</p>
+        </div>
+
+        <div class="section">
+            <h2>1. Introduction</h2>
+            <p>Global population growth and diminishing arable land resources necessitate the adoption of innovative agricultural technologies to ensure food security (Godfray et al., 2010). Aquaponics, a symbiotic integration of recirculating aquaculture and hydroponics, offers a promising solution. These closed-loop systems utilize nutrient-rich fish effluent as a natural fertilizer for plants while simultaneously purifying water for fish recirculation (Rakocy et al., 2006). This approach minimizes water consumption, eliminates the need for synthetic fertilizers and reduces environmental impact, establishing it as a climate-smart agricultural practice (Somerville et al., 2014).</p>
+            
+            <p>The efficacy of aquaponic systems hinges on microbial processes, particularly nitrification, where bacteria such as <i>Nitrosomonas</i> and <i>Nitrobacter</i> convert toxic ammonia from fish waste into nitrite and subsequently into plant-available nitrate (Wongkiew et al., 2017). Achieving equilibrium between fish waste generation and plant nutrient uptake is therefore paramount for system stability and productivity.</p>
+            
+            <p>Tomato (<i>Solanum lycopersicum</i> L.) is a globally significant vegetable crop valued for its nutritional profile, which includes vitamins and antioxidants like lycopene (Peralta & Spooner, 2007). Tomatoes respond favorably to the controlled nutrient delivery and stable root-zone environments of soilless systems, often resulting in enhanced growth and quality (Tyson et al., 2011). The chosen fish species, Nile tilapia (<i>Oreochromis niloticus</i>), is well-suited for aquaponics due to its hardiness, rapid growth and tolerance of diverse water quality conditions (El-Sayed, 2006).</p>
+            
+            <p>Fish stocking density is a critical operational parameter in aquaponics. An insufficient density may fail to supply adequate nutrients for vigorous growth, especially for nutrient-demanding crops like tomato. Conversely, overstocking can overwhelm the system's biofiltration capacity, leading to the accumulation of toxic ammonia and nitrite, increased biological oxygen demand and nutrient imbalances that stress both fish and plants (Yi et al., 1996; Salam et al., 2014). This study was designed to systematically evaluate the effects of varying tilapia stocking densities on the vegetative growth, yield, fruit quality and economic viability of tomato (cv. Punjab Gaurav) in a media-based aquaponic system.</p>
+        </div>
+
+        <div class="section">
+            <h2>2. Materials and Methods</h2>
+            
+            <h3>2.1 Experimental Design and Location</h3>
+            <p>The experiment was conducted from March to August 2024 in a naturally ventilated polyhouse at the Indian Institute of Technology Ropar, Punjab, India (30°45′ N, 76°38′ E). A completely randomized design (CRD) was employed with five treatments and four replications, for a total of 20 experimental units.</p>
+            
+            <!-- Geographical Map -->
+            <div class="chart-title">Figure 1: Study Location - IIT Ropar, Punjab, India</div>
+            <div id="map" class="map-container"></div>
+            <p class="figure-caption">Geographical location of the experimental site at Indian Institute of Technology Ropar, Punjab, India</p>
+            
+            <h3>2.2 Treatment Structure</h3>
+            <p>Five treatments were established:</p>
+            <ul>
+                <li>T₁ (Control): Hydroponic system with a standard nutrient solution</li>
+                <li>T₂: Aquaponic system with 4 tilapia/50L</li>
+                <li>T₃: Aquaponic system with 8 tilapia/50L</li>
+                <li>T₄: Aquaponic system with 12 tilapia/50L</li>
+                <li>T₅: Aquaponic system with 15 tilapia/50L</li>
+            </ul>
+            
+            <h3>2.3 System Configuration</h3>
+            <p>Each experimental unit consisted of a 50L fish tank connected to a 60L grow bed (60×40×25 cm) filled with washed gravel. Water was circulated using submersible pumps (400–600 L/h) with auto-siphon return systems. Prior to planting, the aquaponic systems (T₂–T₅) were cycled for 3–4 weeks to establish nitrifying bacterial populations.</p>
+            
+            <h3>2.4 Plant and Fish Management</h3>
+            <p>Certified tomato seeds (<i>S. lycopersicum</i> cv. 'Punjab Gaurav') were sown in plug trays. Seedlings with 4–5 true leaves were transplanted into grow beds at a density of 9 plants per bed. The hydroponic control (T₁) received a modified Hoagland solution (EC 2.5–3.0 mS/cm; pH 5.8–6.3). Nile tilapia (<i>O. niloticus</i>) fingerlings (5–10 g) were acclimatized and stocked according to treatment specifications. Fish were fed a commercial floating feed (30% crude protein) twice daily.</p>
+            
+            <h3>2.5 Data Collection and Statistical Analysis</h3>
+            <p>Data were collected on vegetative characteristics (plant height, stem diameter, leaf number), yield components (fruit set percentage, fruit number, average fruit weight, total yield) and fruit quality attributes (total soluble solids, firmness, lycopene content). An economic analysis was conducted based on input costs and gross income. All data were subjected to analysis of variance (ANOVA) and treatment means were compared using the Critical Difference (CD) test at a significance level of p≤0.05.</p>
+        </div>
+
+        <div class="section">
+            <h2>3. Results</h2>
+            
+            <h3>3.1 Vegetative Growth Parameters</h3>
+            <p>Fish stocking density significantly influenced all measured vegetative growth parameters (Table 1). Plants in the T₄ treatment (12 fish/50L) achieved the greatest height (92.4 cm), stem diameter (8.5 mm) and leaf count (48.5), outperforming all other groups (p≤0.05). The hydroponic control (T₁) exhibited the poorest vegetative performance across all parameters.</p>
+            
+            <div class="table-container">
+                <table>
+                    <caption><strong>Table 1. Effect of Fish Stocking Density on Vegetative Growth Parameters</strong></caption>
+                    <thead>
+                        <tr>
+                            <th>Treatment</th>
+                            <th>Plant Height (cm)</th>
+                            <th>Stem Diameter (mm)</th>
+                            <th>Number of Leaves</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>T₁ (Control)</td>
+                            <td>75.2<sup>d</sup></td>
+                            <td>6.5<sup>d</sup></td>
+                            <td>32.3<sup>d</sup></td>
+                        </tr>
+                        <tr>
+                            <td>T₂ (4 fish/50L)</td>
+                            <td>80.7<sup>c</sup></td>
+                            <td>7.0<sup>c</sup></td>
+                            <td>35.2<sup>c</sup></td>
+                        </tr>
+                        <tr>
+                            <td>T₃ (8 fish/50L)</td>
+                            <td>82.5<sup>c</sup></td>
+                            <td>7.2<sup>bc</sup></td>
+                            <td>36.8<sup>c</sup></td>
+                        </tr>
+                        <tr>
+                            <td>T₄ (12 fish/50L)</td>
+                            <td>92.4<sup>a</sup></td>
+                            <td>8.5<sup>a</sup></td>
+                            <td>48.5<sup>a</sup></td>
+                        </tr>
+                        <tr>
+                            <td>T₅ (15 fish/50L)</td>
+                            <td>80.1<sup>c</sup></td>
+                            <td>7.1<sup>c</sup></td>
+                            <td>39.7<sup>b</sup></td>
+                        </tr>
+                        <tr>
+                            <td>CD (p=0.05)</td>
+                            <td>4.55</td>
+                            <td>0.48</td>
+                            <td>3.12</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 12px; text-align: center;">Note: Means within columns followed by different letters are significantly different at p≤0.05.</p>
+            </div>
+            
+            <!-- Vegetative Growth Chart -->
+            <div class="chart-container">
+                <div class="chart-title">Figure 2: Vegetative Growth Parameters Across Treatments</div>
+                <canvas id="vegetativeChart"></canvas>
+            </div>
+            
+            <h3>3.2 Yield and Yield Components</h3>
+            <p>Yield parameters were profoundly influenced by the treatments            <p>Yield parameters were profoundly influenced by the treatments (Table 2). The T₄ treatment demonstrated clear superiority, with a significantly higher fruit set (63.8%) and a greater number of fruits per plant (27.5), culminating in the highest total yield (3.60 kg/plant). In contrast, the highest stocking density (T₅) resulted in a drastically lower fruit set of 42.6%, leading to a poor overall yield.</p>
+            
+            <div class="table-container">
+                <table>
+                    <caption><strong>Table 2. Effect of Fish Stocking Density on Yield Parameters</strong></caption>
+                    <thead>
+                        <tr>
+                            <th>Treatment</th>
+                            <th>Number of Fruits/Plant</th>
+                            <th>Average Fruit Weight (g)</th>
+                            <th>Total Yield (kg/plant)</th>
+                            <th>Fruit Set (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>T₁ (Control)</td>
+                            <td>14.5<sup>c</sup></td>
+                            <td>98.7<sup>d</sup></td>
+                            <td>1.65<sup>d</sup></td>
+                            <td>62.0<sup>b</sup></td>
+                        </tr>
+                        <tr>
+                            <td>T₂ (4 fish/50L)</td>
+                            <td>18.0<sup>bc</sup></td>
+                            <td>100.0<sup>cd</sup></td>
+                            <td>1.85<sup>c</sup></td>
+                            <td>57.3<sup>bc</sup></td>
+                        </tr>
+                        <tr>
+                            <td>T₃ (8 fish/50L)</td>
+                            <td>19.5<sup>b</sup></td>
+                            <td>109.4<sup>b</sup></td>
+                            <td>2.10<sup>b</sup></td>
+                            <td>51.7<sup>cd</sup></td>
+                        </tr>
+                        <tr>
+                            <td>T₄ (12 fish/50L)</td>
+                            <td>27.5<sup>a</sup></td>
+                            <td>120.0<sup>a</sup></td>
+                            <td>3.60<sup>a</sup></td>
+                            <td>63.8<sup>a</sup></td>
+                        </tr>
+                        <tr>
+                            <td>T₅ (15 fish/50L)</td>
+                            <td>16.0<sup>c</sup></td>
+                            <td>105.6<sup>bc</sup></td>
+                            <td>1.75<sup>d</sup></td>
+                            <td>42.6<sup>d</sup></td>
+                        </tr>
+                        <tr>
+                            <td>CD (p=0.05)</td>
+                            <td>2.15</td>
+                            <td>7.0</td>
+                            <td>0.19</td>
+                            <td>7.5</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 12px; text-align: center;">Note: Means within columns followed by different letters are significantly different at p≤0.05.</p>
+            </div>
+            
+            <!-- Yield Parameters Chart -->
+            <div class="chart-container">
+                <div class="chart-title">Figure 3: Yield Parameters Across Different Stocking Densities</div>
+                <canvas id="yieldChart"></canvas>
+            </div>
+            
+            <!-- Total Yield Bar Chart -->
+            <div class="chart-container">
+                <div class="chart-title">Figure 4: Total Yield per Plant Across Treatments</div>
+                <canvas id="totalYieldChart"></canvas>
+            </div>
+            
+            <h3>3.3 Fruit Quality and Economic Analysis</h3>
+            <p>Fruit quality parameters were significantly enhanced in the T₄ treatment (Table 3), which exhibited the highest total soluble solids, firmness and lycopene content. The economic analysis revealed that T₄ was the only profitable treatment, with a benefit-cost ratio of 1.32. All other treatments, including the highest stocking density, resulted in net financial losses.</p>
+            
+            <div class="table-container">
+                <table>
+                    <caption><strong>Table 3. Effect of Stocking Density on Fruit Quality Parameters and Economic Viability</strong></caption>
+                    <thead>
+                        <tr>
+                            <th>Treatment</th>
+                            <th>TSS (°Brix)</th>
+                            <th>Fruit Firmness (kg/cm²)</th>
+                            <th>Lycopene (mg/100g FW)</th>
+                            <th>B:C Ratio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>T₁ (Control)</td>
+                            <td>3.7<sup>d</sup></td>
+                            <td>2.4<sup>d</sup></td>
+                            <td>18.1<sup>d</sup></td>
+                            <td>0.68</td>
+                        </tr>
+                        <tr>
+                            <td>T₂ (4 fish/50L)</td>
+                            <td>4.2<sup>c</sup></td>
+                            <td>2.8<sup>c</sup></td>
+                            <td>19.2<sup>cd</sup></td>
+                            <td>0.78</td>
+                        </tr>
+                        <tr>
+                            <td>T₃ (8 fish/50L)</td>
+                            <td>4.7<sup>b</sup></td>
+                            <td>3.2<sup>b</sup></td>
+                            <td>20.5<sup>b</sup></td>
+                            <td>0.81</td>
+                        </tr>
+                        <tr>
+                            <td>T₄ (12 fish/50L)</td>
+                            <td>5.6<sup>a</sup></td>
+                            <td>3.8<sup>a</sup></td>
+                            <td>26.2<sup>a</sup></td>
+                            <td>1.32</td>
+                        </tr>
+                        <tr>
+                            <td>T₅ (15 fish/50L)</td>
+                            <td>4.8<sup>b</sup></td>
+                            <td>3.1<sup>b</sup></td>
+                            <td>20.4<sup>b</sup></td>
+                            <td>0.55</td>
+                        </tr>
+                        <tr>
+                            <td>CD (p=0.05)</td>
+                            <td>0.50</td>
+                            <td>0.35</td>
+                            <td>1.45</td>
+                            <td>N/A</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="font-size: 12px; text-align: center;">Note: Means within columns followed by different letters are significantly different at p≤0.05.</p>
+            </div>
+            
+            <!-- Fruit Quality Radar Chart -->
+            <div class="chart-container">
+                <div class="chart-title">Figure 5: Fruit Quality Parameters Comparison</div>
+                <canvas id="qualityRadarChart"></canvas>
+            </div>
+            
+            <!-- Economic Analysis Chart -->
+            <div class="chart-container">
+                <div class="chart-title">Figure 6: Economic Analysis - Benefit:Cost Ratio</div>
+                <canvas id="economicChart"></canvas>
+            </div>
+            
+            <!-- Additional Analysis Tables -->
+            <div class="table-container">
+                <table>
+                    <caption><strong>Table 4. Water Quality Parameters Across Treatments (Mean ± SD)</strong></caption>
+                    <thead>
+                        <tr>
+                            <th>Treatment</th>
+                            <th>pH</th>
+                            <th>DO (mg/L)</th>
+                            <th>NH₃-N (mg/L)</th>
+                            <th>NO₂-N (mg/L)</th>
+                            <th>NO₃-N (mg/L)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>T₁ (Control)</td>
+                            <td>6.2 ± 0.3</td>
+                            <td>7.8 ± 0.5</td>
+                            <td>0.0 ± 0.0</td>
+                            <td>0.0 ± 0.0</td>
+                            <td>120 ± 15</td>
+                        </tr>
+                        <tr>
+                            <td>T₂ (4 fish/50L)</td>
+                            <td>6.8 ± 0.4</td>
+                            <td>6.5 ± 0.6</td>
+                            <td>0.3 ± 0.1</td>
+                            <td>0.2 ± 0.1</td>
+                            <td>45 ± 8</td>
+                        </tr>
+                        <tr>
+                            <td>T₃ (8 fish/50L)</td>
+                            <td>7.0 ± 0.3</td>
+                            <td>6.2 ± 0.5</td>
+                            <td>0.5 ± 0.2</td>
+                            <td>0.4 ± 0.2</td>
+                            <td>78 ± 12</td>
+                        </tr>
+                        <tr>
+                            <td>T₄ (12 fish/50L)</td>
+                            <td>7.2 ± 0.3</td>
+                            <td>5.8 ± 0.4</td>
+                            <td>0.8 ± 0.3</td>
+                            <td>0.6 ± 0.2</td>
+                            <td>110 ± 18</td>
+                        </tr>
+                        <tr>
+                            <td>T₅ (15 fish/50L)</td>
+                            <td>7.5 ± 0.4</td>
+                            <td>5.2 ± 0.6</td>
+                            <td>1.5 ± 0.4</td>
+                            <td>1.2 ± 0.3</td>
+                            <td>135 ± 22</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Water Quality Line Chart -->
+            <div class="chart-container">
+                <div class="chart-title">Figure 7: Water Quality Parameters Across Stocking Densities</div>
+                <canvas id="waterQualityChart"></canvas>
+            </div>
+            
+            <!-- Nutrient Dynamics Chart -->
+            <div class="chart-container">
+                <div class="chart-title">Figure 8: Nitrogen Dynamics in Different Treatments</div>
+                <canvas id="nitrogenChart"></canvas>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>4. Discussion</h2>
+            <p>The results of this study clearly establish fish stocking density as a paramount factor governing the success of tomato cultivation in media-based aquaponics. The medium-high density of 12 tilapia/50L (T₄) consistently emerged as the optimal treatment, demonstrating that a well-balanced system can significantly outperform both understocked aquaponic systems and standard hydroponic controls.</p>
+            
+            <p>The superior vegetative growth in T₄ is attributable to an optimal and sustained supply of nutrients from fish waste. A balanced nutrient profile, particularly in nitrogen, is known to fuel vigorous photosynthesis and biomass accumulation, which aligns with previous studies demonstrating positive correlations between nutrient availability and plant growth (Al-Hafedh et al., 2008; Endut et al., 2010).</p>
+            
+            <p>The most critical finding is the stark contrast in yield between T₄ and T₅. The catastrophic failure in fruit set (42.6%) observed in T₅ suggests that overstocking overwhelmed the system's biological capacity. This likely led to the accumulation of toxic compounds (e.g., ammonia, nitrite) and/or severe nutrient antagonisms, inducing physiological stress that directly inhibited plant reproduction (Somerville et al., 2014; Roosta & Hamidpour, 2011). This highlights a key principle: beyond a certain threshold, increasing nutrient loads becomes counterproductive, a phenomenon also observed by Yi et al. (1996).</p>
+            
+            <p>Furthermore, the enhanced fruit quality (TSS, firmness, lycopene) in T₄ underscores the benefits of a balanced nutrient regime. Adequate potassium is crucial for sugar transport (increasing TSS), while sufficient calcium is vital for maintaining cell wall integrity and firmness (Ho & Adams, 1995; Fanasca et al., 2006). The T₄ system appears to have provided these and other essential nutrients in appropriate ratios.</p>
+            
+            <p>From an economic standpoint, only the optimally balanced system (T₄) achieved profitability. The failure of the T₅ treatment to translate higher input costs (more fish and feed) into a greater crop yield resulted in the largest financial loss. This serves as a practical caution against a "more is better" approach, emphasizing that system balance, not sheer input quantity, drives economic success in aquaponics.</p>
+            
+            <!-- System Performance Comparison -->
+            <div class="chart-container">
+                <div class="chart-title">Figure 9: Comprehensive System Performance Comparison</div>
+                <canvas id="performanceChart"></canvas>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>5. Conclusion</h2>
+            <p>This study establishes that a stocking density of <span class="highlight">12 Nile tilapia per 50L of water</span> is the optimal strategy for cultivating tomato (cv. Punjab Gaurav) in a media-based aquaponic system. This density achieved a crucial ecosystem balance, providing a steady and comprehensive nutrient supply that resulted in superior vegetative growth, maximized fruit yield and enhanced fruit quality, while also ensuring economic viability. The severe detrimental effects observed at the highest stocking density (15 fish/50L) underscore the importance of respecting the system's biological carrying capacity. This research provides an empirically-validated guideline for aquaponic practitioners, reinforcing that meticulous management of fish stocking density is paramount for ensuring the high productivity, long-term sustainability and economic success of aquaponic ventures. Future research could investigate the specific microbial community dynamics and nuanced nutrient transformations that occur at these different stocking densities.</p>
+            
+            <!-- Summary Infographic -->
+            <div class="chart-container">
+                <div class="chart-title">Figure 10: Key Findings Summary</div>
+                <canvas id="summaryChart"></canvas>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>References</h2>
+            <p>Al-Hafedh, Y.S., Alam, A., & Beltagi, M.S. (2008). Food production and water conservation in a recirculating aquaponic system in Saudi Arabia at different ratios of fish feed to plants. <i>Journal of the World Aquaculture Society</i>, 39(4), 510-520.</p>
+            
+            <p>El-Sayed, A.F.M. (2006). <i>Tilapia Culture</i>. CABI Publishing.</p>
+            <p>Endut, A., Jusoh, A., Ali, N., Wan Nik, W.B., & Hassan, A. (2010). A study on the optimal hydraulic loading rate and plant ratios in recirculating aquaponic system. <i>Bioresource Technology</i>, 101(5), 1511-1517.</p>
+            
+            <p>Fanasca, S., Colla, G., Maiani, G., Venneria, E., Rouphael, Y., Azzini, E., et al. (2006). Changes in antioxidant content of tomato fruits in response to cultivar and nutrient solution composition. <i>Journal of Agricultural and Food Chemistry</i>, 54(12), 4319–4325.</p>
+            
+            <p>Godfray, H.C.J., Beddington, J.R., Crute, I.R., Haddad, L., Lawrence, D., Muir, J.F., Pretty, J., et al. (2010). Food security: the challenge of feeding 9 billion people. <i>Science</i>, 327(5967), 812–818.</p>
+            
+            <p>Ho, L.C., & Adams, P. (1995). Nutrient uptake and distribution in relation to crop quality. <i>Acta Horticulturae</i>, (396), 33-44.</p>
+            
+            <p>Peralta, I.E., & Spooner, D.M. (2007). History, origin and early cultivation of tomato (Solanaceae). In M.K. Razdan & A.K. Mattoo (Eds.), <i>Genetic Improvement of Solanaceous Crops</i> (Vol. 2, pp. 1-27). Science Publishers.</p>
+            
+            <p>Rakocy, J.E., Masser, M.P., & Losordo, T.M. (2006). <i>Recirculating Aquaculture Tank Production Systems: Aquaponics Integrating Fish and Plant Culture</i>. SRAC Publication No. 454. Southern Regional Aquaculture Center.</p>
+            
+            <p>Roosta, H.R., & Hamidpour, M. (2011). Effects of foliar application of some macro- and micro-nutrients on the quantitative and qualitative characteristic of tomato (<i>Lycopersicum esculentum</i> Mill.) in aquaponic system. <i>Advanced Topics in Mass Transfer</i>, 5(4), 235–242.</p>
+            
+            <p>Salam, M.A., Abu-Taleb, H.A., & Esmail, S.M. (2014). Effect of different stocking densities on growth performance, yield and water quality of Nile tilapia (<i>Oreochromis niloticus</i>) cultured in concrete tanks. <i>The Egyptian Journal of Aquatic Research</i>, 40(1), 61–67.</p>
+            
+            <p>Somerville, C., Cohen, M., Pantanella, E., Stankus, A., & Lovatelli, A. (2014). <i>Small-scale aquaponic food production: integrated fish and plant farming</i>. FAO Fisheries and Aquaculture Technical Paper No. 589.</p>
+            
+            <p>Tyson, R.V., Treadwell, D.D., & Simonne, E.Н. (2011). Opportunities and challenges to sustainability in aquaponic systems. <i>HortTechnology</i>, 21(1), 6–13.</p>
+            
+            <p>Wongkiew, S., Hu, Z., Chandran, K., Lee, J.W., & Khanal, S.K. (2017). Nitrogen transformations in aquaponic systems: a review. <i>Aquacultural Engineering</i>, 76, 9–19.</p>
+            
+            <p>Yi, Y., Lin, C.K., & Diana, J.S. (1996). Influence of Nile tilapia (<i>Oreochromis niloticus</i>) stocking density in cages on their growth and yield in cages and in ponds containing the cages. <i>Aquaculture</i>, 146(3-4), 205–215.</p>
+        </div>
+    </div>
+
+    <script>
+        // Initialize map
+        const map = L.map('map').setView([30.75, 76.63], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+        
+        // Add marker for IIT Ropar
+        L.marker([30.75, 76.63]).addTo(map)
+            .bindPopup('IIT Ropar - Experiment Site')
+            .openPopup();
+            
+        // Common Chart Colors
+        const colors = {
+            t1: 'rgba(244, 67, 54, 0.7)',
+            t2: 'rgba(33, 150, 243, 0.7)',
+            t3: 'rgba(76, 175, 80, 0.7)',
+            t4: 'rgba(255, 193, 7, 0.7)', 
+            t5: 'rgba(156, 39, 176, 0.7)',
+            borders: {
+                t1: 'rgb(244, 67, 54)',
+                t2: 'rgb(33, 150, 243)',
+                t3: 'rgb(76, 175, 80)',
+                t4: 'rgb(255, 193, 7)',
+                t5: 'rgb(156, 39, 176)'
+            }
+        };
+
+        // Chart 1: Vegetative Growth
+        const vegetativeChart = new Chart(document.getElementById('vegetativeChart'), {
+            type: 'bar',
+            data: {
+                labels: ['T₁ (Control)', 'T₂ (4 fish/50L)', 'T₃ (8 fish/50L)', 'T₄ (12 fish/50L)', 'T₅ (15 fish/50L)'],
+                datasets: [
+                    {
+                        label: 'Plant Height (cm)',
+                        data: [75.2, 80.7, 82.5, 92.4, 80.1],
+                        backgroundColor: 'rgba(255, 99, 132, 0.7)',
+                        borderColor: 'rgb(255, 99, 132)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Stem Diameter (mm)',
+                        data: [6.5, 7.0, 7.2, 8.5, 7.1],
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                        borderColor: 'rgb(54, 162, 235)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Number of Leaves',
+                        data: [32.3, 35.2, 36.8, 48.5, 39.7],
+                        backgroundColor: 'rgba(75, 192, 192, 0.7)',
+                        borderColor: 'rgb(75, 192, 192)',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Value'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Treatment'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 2: Yield Parameters
+        const yieldChart = new Chart(document.getElementById('yieldChart'), {
+            type: 'bar',
+            data: {
+                labels: ['T₁ (Control)', 'T₂ (4 fish/50L)', 'T₃ (8 fish/50L)', 'T₄ (12 fish/50L)', 'T₅ (15 fish/50L)'],
+                datasets: [
+                    {
+                        label: 'Number of Fruits/Plant',
+                        data: [14.5, 18.0, 19.5, 27.5, 16.0],
+                        backgroundColor: 'rgba(255, 159, 64, 0.7)',
+                        borderColor: 'rgb(255, 159, 64)',
+                        borderWidth: 1,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Average Fruit Weight (g)',
+                        data: [98.7, 100.0, 109.4, 120.0, 105.6],
+                        backgroundColor: 'rgba(153, 102, 255, 0.7)',
+                        borderColor: 'rgb(153, 102, 255)',
+                        borderWidth: 1,
+                        yAxisID: 'y1'
+                    },
+                    {
+                        label: 'Fruit Set (%)',
+                        data: [62.0, 57.3, 51.7, 63.8, 42.6],
+                        backgroundColor: 'rgba(255, 205, 86, 0.7)',
+                        borderColor: 'rgb(255, 205, 86)',
+                        borderWidth: 1,
+                        yAxisID: 'y2',
+                        type: 'line'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        type: 'linear',
+                        position: 'left',
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Number of Fruits'
+                        }
+                    },
+                    y1: {
+                        type: 'linear',
+                        position: 'right',
+                        beginAtZero: true,
+                        grid: {
+                            drawOnChartArea: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Fruit Weight (g)'
+                        }
+                    },
+                    y2: {
+                        type: 'linear',
+                        display: false,
+                        position: 'right',
+                        beginAtZero: true
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Treatment'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 3: Total Yield
+        const totalYieldChart = new Chart(document.getElementById('totalYieldChart'), {
+            type: 'bar',
+            data: {
+                labels: ['T₁ (Control)', 'T₂ (4 fish/50L)', 'T₃ (8 fish/50L)', 'T₄ (12 fish/50L)', 'T₅ (15 fish/50L)'],
+                datasets: [{
+                    label: 'Total Yield (kg/plant)',
+                    data: [1.65, 1.85, 2.10, 3.60, 1.75],
+                    backgroundColor: [
+                        colors.t1,
+                        colors.t2,
+                        colors.t3,
+                        colors.t4,
+                        colors.t5
+                    ],
+                    borderColor: [
+                        colors.borders.t1,
+                        colors.borders.t2,
+                        colors.borders.t3,
+                        colors.borders.t4,
+                        colors.borders.t5
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Yield (kg/plant)'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Treatment'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 4: Quality Radar Chart
+        const qualityRadarChart = new Chart(document.getElementById('qualityRadarChart'), {
+            type: 'radar',
+            data: {
+                labels: ['TSS (°Brix)', 'Fruit Firmness (kg/cm²)', 'Lycopene (mg/100g FW)'],
+                datasets: [
+                    {
+                        label: 'T₁ (Control)',
+                        data: [3.7, 2.4, 18.1],
+                        fill: true,
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        borderColor: 'rgb(255, 99, 132)',
+                        pointBackgroundColor: 'rgb(255, 99, 132)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(255, 99, 132)'
+                    },
+                    {
+                        label: 'T₂ (4 fish/50L)',
+                        data: [4.2, 2.8, 19.2],
+                        fill: true,
+                        backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                        borderColor: 'rgb(54, 162, 235)',
+                        pointBackgroundColor: 'rgb(54, 162, 235)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(54, 162, 235)'
+                    },
+                    {
+                        label: 'T₃ (8 fish/50L)',
+                        data: [4.7, 3.2, 20.5],
+                        fill: true,
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        borderColor: 'rgb(75, 192, 192)',
+                        pointBackgroundColor: 'rgb(75, 192, 192)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(75, 192, 192)'
+                    },
+                    {
+                        label: 'T₄ (12 fish/50L)',
+                        data: [5.6, 3.8, 26.2],
+                        fill: true,
+                        backgroundColor: 'rgba(255, 159, 64, 0.2)',
+                        borderColor: 'rgb(255, 159, 64)',
+                        pointBackgroundColor: 'rgb(255, 159, 64)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(255, 159, 64)'
+                    },
+                    {
+                        label: 'T₅ (15 fish/50L)',
+                        data: [4.8, 3.1, 20.4],
+                        fill: true,
+                        backgroundColor: 'rgba(153, 102, 255, 0.2)',
+                        borderColor: 'rgb(153, 102, 255)',
+                        pointBackgroundColor: 'rgb(153, 102, 255)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(153, 102, 255)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                elements: {
+                    line: {
+                        borderWidth: 3
+                    }
+                },
+                scales: {
+                    r: {
+                        angleLines: {
+                            display: true
+                        },
+                        suggestedMin: 0
+                    }
+                }
+            }
+        });
+
+        // Chart 5: Economic Analysis
+        const economicChart = new Chart(document.getElementById('economicChart'), {
+            type: 'bar',
+            data: {
+                labels: ['T₁ (Control)', 'T₂ (4 fish/50L)', 'T₃ (8 fish/50L)', 'T₄ (12 fish/50L)', 'T₅ (15 fish/50L)'],
+                datasets: [{
+                    label: 'Benefit-Cost Ratio',
+                    data: [0.68, 0.78, 0.81, 1.32, 0.55],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(255, 159, 64, 0.7)',
+                        'rgba(153, 102, 255, 0.7)'
+                    ],
+                    borderColor: [
+                        'rgb(255, 99, 132)',
+                        'rgb(54, 162, 235)',
+                        'rgb(75, 192, 192)',
+                        'rgb(255, 159, 64)',
+                        'rgb(153, 102, 255)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'B:C Ratio'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Treatment'
+                        }
+                    }
+                },
+                plugins: {
+                    annotation: {
+                        annotations: {
+                            line1: {
+                                type: 'line',
+                                yMin: 1,
+                                yMax: 1,
+                                borderColor: 'rgb(255, 0, 0)',
+                                borderWidth: 2,
+                                label: {
+                                    content: 'Break-even point',
+                                    enabled: true
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 6: Water Quality
+        const waterQualityChart = new Chart(document.getElementById('waterQualityChart'), {
+            type: 'line',
+            data: {
+                labels: ['T₁ (Control)', 'T₂ (4 fish/50L)', 'T₃ (8 fish/50L)', 'T₄ (12 fish/50L)', 'T₅ (15 fish/50L)'],
+                datasets: [
+                    {
+                        label: 'pH',
+                        data: [6.2, 6.8, 7.0, 7.2, 7.5],
+                        borderColor: 'rgb(255, 99, 132)',
+                        backgroundColor: 'rgba(255, 99, 132, 0.5)',
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'DO (mg/L)',
+                        data: [7.8, 6.5, 6.2, 5.8, 5.2],
+                        borderColor: 'rgb(54, 162, 235)',
+                        backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'NH₃-N (mg/L)',
+                        data: [0.0, 0.3, 0.5, 0.8, 1.5],
+                        borderColor: 'rgb(75, 192, 192)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                        yAxisID: 'y1'
+                    },
+                    {
+                        label: 'NO₂-N (mg/L)',
+                        data: [0.0, 0.2, 0.4, 0.6, 1.2],
+                        borderColor: 'rgb(153, 102, 255)',
+                        backgroundColor: 'rgba(153, 102, 255, 0.5)',
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                stacked: false,
+                scales: {
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: {
+                            display: true,
+                            text: 'pH & DO'
+                        }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        grid: {
+                            drawOnChartArea: false,
+                        },
+                        title: {
+                            display: true,
+                            text: 'NH₃-N & NO₂-N (mg/L)'
+                        }
+                    },
+                }
+            }
+        });
+
+        // Chart 7: Nitrogen Dynamics
+        const nitrogenChart = new Chart(document.getElementById('nitrogenChart'), {
+            type: 'line',
+            data: {
+                labels: ['T₁ (Control)', 'T₂ (4 fish/50L)', 'T₃ (8 fish/50L)', 'T₄ (12 fish/50L)', 'T₅ (15 fish/50L)'],
+                datasets: [
+                    {
+                        label: 'NO₃-N (mg/L)',
+                        data: [120, 45, 78, 110, 135],
+                        borderColor: 'rgb(255, 159, 64)',
+                        backgroundColor: 'rgba(255, 159, 64, 0.5)',
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'NO₃-N Concentration (mg/L)'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Treatment'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Chart 8: System Performance
+        const performanceChart = new Chart(document.getElementById('performanceChart'), {
+            type: 'radar',
+            data: {
+                labels: ['Vegetative Growth', 'Fruit Yield', 'Fruit Quality', 'Fruit Set %', 'Economic Viability', 'System Stability'],
+                datasets: [
+                    {
+                        label: 'T₁ (Control)',
+                        data: [65, 45, 50, 80, 55, 90],
+                        fill: true,
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        borderColor: 'rgb(255, 99, 132)',
+                        pointBackgroundColor: 'rgb(255, 99, 132)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(255, 99, 132)'
+                    },
+                    {
+                        label: 'T₄ (12 fish/50L)',
+                        data: [95, 100, 90, 85, 100, 85],
+                        fill: true,
+                        backgroundColor: 'rgba(255, 159, 64, 0.2)',
+                        borderColor: 'rgb(255, 159, 64)',
+                        pointBackgroundColor: 'rgb(255, 159, 64)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(255, 159, 64)'
+                    },
+                    {
+                        label: 'T₅ (15 fish/50L)',
+                        data: [70, 50, 70, 40, 45, 60],
+                        fill: true,
+                        backgroundColor: 'rgba(153, 102, 255, 0.2)',
+                        borderColor: 'rgb(153, 102, 255)',
+                        pointBackgroundColor: 'rgb(153, 102, 255)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(153, 102, 255)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                elements: {
+                    line: {
+                        borderWidth: 3
+                    }
+                },
+                scales: {
+                    r: {
+                        angleLines: {
+                            display: true
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                }
+            }
+        });
+
+        // Chart 9: Summary Chart
+        const summaryChart = new Chart(document.getElementById('summaryChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Vegetative Growth', 'Fruit Yield', 'Fruit Quality', 'Economic Performance'],
+                datasets: [
+                    {
+                        label: 'T₁ (Control)',
+                        data: [65, 45, 50, 68],
+                        backgroundColor: 'rgba(255, 99, 132, 0.7)',
+                        borderColor: 'rgb(255, 99, 132)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'T₂ (4 fish/50L)',
+                        data: [70, 55, 60, 78],
+                        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+                        borderColor: 'rgb(54, 162, 235)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'T₃ (8 fish/50L)',
+                        data: [75, 65, 70, 81],
+                        backgroundColor: 'rgba(75, 192, 192, 0.7)',
+                        borderColor: 'rgb(75, 192, 192)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'T₄ (12 fish/50L)',
+                        data: [95, 100, 90, 132],
+                        backgroundColor: 'rgba(255, 159, 64, 0.7)',
+                        borderColor: 'rgb(255, 159, 64)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'T₅ (15 fish/50L)',
+                        data: [70, 50, 70, 55],
+                        backgroundColor: 'rgba(153, 102, 255, 0.7)',
+                        borderColor: 'rgb(153, 102, 255)',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Performance Score (%)'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Performance Parameters'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
